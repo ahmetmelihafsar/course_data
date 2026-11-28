@@ -14,5 +14,18 @@ freshness, and the mobile app's course and meeting fields before replacing the
 file.
 
 Review the new term and count, then submit the catalog change as a pull request.
-Merging publishes the snapshot to the legacy app. Run another refresh when a
-new snapshot is needed. The existing notebook and saved HTML are historical.
+Merging publishes the snapshot to the legacy app. The existing notebook and
+saved HTML are historical.
+
+## Scheduled refresh
+
+The **Refresh Sabancı catalog** workflow runs on Mondays at 06:23 UTC and can
+also run on demand from the Actions tab. It validates the live snapshot and
+opens a pull request for changed data. Each snapshot gets its own branch so
+retries can reuse that branch and skip snapshots that already received a pull
+request.
+
+Before the first run, enable **Allow GitHub Actions to create and approve pull
+requests** under **Settings → Actions → General → Workflow permissions**.
+The workflow uses the built-in `GITHUB_TOKEN` to publish the branch and open
+the pull request. A maintainer reviews and merges catalog updates.

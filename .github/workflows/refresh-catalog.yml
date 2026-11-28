@@ -1,0 +1,74 @@
+name: Refresh Sabancı catalog
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-sabanci-catalog
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Refresh and validate the catalog
+        run: |
+          python3 refresh_catalog.py
+          python3 -m json.tool data/data.json >/dev/null
+
+      - name: Open a pull request if the catalog changed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          catalog=data/data.json
+          if git diff --quiet -- "$catalog"; then
+            echo "The catalog is up to date."
+            exit 0
+          fi
+
+          snapshot=$(git hash-object "$catalog")
+          branch="automation/sabanci-catalog-$snapshot"
+          previous_pr=$(gh pr list --base "$BASE_BRANCH" --head "$branch" --state all --limit 1 --json url --jq '.[].url')
+          if [[ -n "$previous_pr" ]]; then
+            echo "This snapshot already has a review: $previous_pr"
+            exit 0
+          fi
+
+          remote_ref="refs/heads/$branch"
+          remote_branch=$(git ls-remote --heads origin "$remote_ref")
+          if [[ -z "$remote_branch" ]]; then
+            git switch -c "$branch"
+            git add -- "$catalog"
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m 'Refresh the Sabancı course catalog' \
+                -m 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+            git push origin "HEAD:$remote_ref"
+          else
+            git fetch --depth=1 origin "$remote_ref"
+            if [[ "$(git rev-parse "FETCH_HEAD:$catalog")" != "$snapshot" ]]; then
+              echo "::error::Existing branch does not contain the validated snapshot."
+              exit 1
+            fi
+          fi
+
+          gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title 'Refresh the Sabancı course catalog' --body-file - <<'EOF'
+          Scheduled refresh of the legacy mobile catalog from the public Course Notifier service.
+          The refresh script checked catalog freshness, term, section count, and schema.
+          Please review the term and section changes before merging.
+
+          🤖 Generated with [Claude Code](https://claude.com/claude-code)
+          EOF

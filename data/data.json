@@ -25397,7 +25397,7 @@
                 "location": "Altunizade Campus 111",
                 "dateRange": "Nov 25, 2026 - Jan 06, 2027",
                 "scheduleType": "1st del",
-                "instructors": "Yusuf   Soner ( P )"
+                "instructors": "Yusuf   Soner ( P ) , Şule   Yalçın"
             }
         ],
         "Associated Term": "Fall 2026-2027",
@@ -25727,83 +25727,6 @@
         "Levels": "Doctorate, Undeclared, Scientific Preparatory, Undergraduate, Masters, Special Student, Exchange - Socrates Erasmus UG, Exchange - Socrates Erasmus MA, Exchange - Socrates Erasmus DR, Exchange - Erasmus Mundus MA, Exchange - Erasmus Mundus DR, Exchange - Erasmus Mundus UG",
         "Faculty": "Course Offered by SBS",
         "Attributes": "Lang. of Instruction: English, 4 ECTS, Course Offered by SOM"
-    },
-    {
-        "name": "Strategic Intrapreneurship",
-        "displayName": "Strategic Intrapreneurship",
-        "courseCode": "MGMT 998",
-        "section": "0",
-        "crnNumber": "13977",
-        "meetingTimes": [
-            {
-                "type": "Class",
-                "time": "7:00 pm - 10:00 pm",
-                "days": "M",
-                "location": "Altunizade Campus 202",
-                "dateRange": "Dec 28, 2026 - Dec 28, 2026",
-                "scheduleType": "1st del",
-                "instructors": "Timothy Scott  Kiessling ( P )"
-            },
-            {
-                "type": "Class",
-                "time": "7:00 pm - 10:00 pm",
-                "days": "M",
-                "location": "Altunizade Campus 202",
-                "dateRange": "Jan 04, 2027 - Jan 04, 2027",
-                "scheduleType": "2nd del",
-                "instructors": "Timothy Scott  Kiessling ( P )"
-            },
-            {
-                "type": "Class",
-                "time": "7:00 pm - 10:00 pm",
-                "days": "W",
-                "location": "Altunizade Campus 104",
-                "dateRange": "Jan 06, 2027 - Jan 06, 2027",
-                "scheduleType": "3rd del",
-                "instructors": "Timothy Scott  Kiessling ( P )"
-            },
-            {
-                "type": "Class",
-                "time": "7:00 pm - 10:00 pm",
-                "days": "M",
-                "location": "Altunizade Campus 202",
-                "dateRange": "Jan 11, 2027 - Jan 11, 2027",
-                "scheduleType": "1st del",
-                "instructors": "Timothy Scott  Kiessling ( P )"
-            },
-            {
-                "type": "Class",
-                "time": "7:00 pm - 10:00 pm",
-                "days": "W",
-                "location": "Altunizade Campus 104",
-                "dateRange": "Jan 13, 2027 - Jan 13, 2027",
-                "scheduleType": "2nd del",
-                "instructors": "Timothy Scott  Kiessling ( P )"
-            },
-            {
-                "type": "Class",
-                "time": "7:00 pm - 10:00 pm",
-                "days": "M",
-                "location": "Altunizade Campus 202",
-                "dateRange": "Jan 18, 2027 - Jan 18, 2027",
-                "scheduleType": "3rd del",
-                "instructors": "Timothy Scott  Kiessling ( P )"
-            },
-            {
-                "type": "Class",
-                "time": "7:00 pm - 10:00 pm",
-                "days": "W",
-                "location": "Altunizade Campus 104",
-                "dateRange": "Jan 20, 2027 - Jan 20, 2027",
-                "scheduleType": "1st del",
-                "instructors": "Timothy Scott  Kiessling ( P )"
-            }
-        ],
-        "Associated Term": "Fall 2026-2027",
-        "Registration Dates": "No dates available",
-        "Levels": "Doctorate, Undeclared, Scientific Preparatory, Undergraduate, Masters, Special Student, Exchange - Socrates Erasmus UG, Exchange - Socrates Erasmus MA, Exchange - Socrates Erasmus DR, Exchange - Erasmus Mundus MA, Exchange - Erasmus Mundus DR, Exchange - Erasmus Mundus UG",
-        "Faculty": "Course Offered by SBS",
-        "Attributes": "Lang. of Instruction: English, 4 ECTS, Courses Offered by FMAN"
     },
     {
         "name": "Graduation Project",
@@ -26644,7 +26567,7 @@
                 "location": "Altunizade Campus 111",
                 "dateRange": "Nov 25, 2026 - Jan 06, 2027",
                 "scheduleType": "1st del",
-                "instructors": "Yusuf   Soner ( P )"
+                "instructors": "Yusuf   Soner ( P ) , Şule   Yalçın"
             }
         ],
         "Associated Term": "Fall 2026-2027",
